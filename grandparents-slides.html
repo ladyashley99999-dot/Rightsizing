@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>A Comfortable Next Chapter – Gentle Slide Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: #FDFAF6;  /* warm cream */
+            color: #3A2C29;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* main slide container */
+        .slide-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 85vh;
+            margin: 0 auto;
+            position: relative;
+            background: #FDFAF6;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .slides-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s;
+            padding: 2.5rem 3rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #FDFAF6;
+            border-radius: 32px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* custom scroll for long slides */
+        .slide::-webkit-scrollbar {
+            width: 6px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: #E8E0D5;
+            border-radius: 8px;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: #C89F7B;
+            border-radius: 8px;
+        }
+
+        /* Typography – warm and readable */
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #5E3A2C;
+            margin-bottom: 1rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 450;
+            color: #6C4F3C;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #C89F7B;
+            padding-left: 1.2rem;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #7D5A44;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .subhead {
+            font-size: 1.3rem;
+            color: #8B6B55;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #3A2C29;
+            margin-bottom: 1rem;
+        }
+
+        ul, .gentle-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .gentle-list li {
+            margin-bottom: 0.9rem;
+            padding-left: 1.8rem;
+            position: relative;
+        }
+
+        .gentle-list li::before {
+            content: "🌿";
+            position: absolute;
+            left: 0;
+            color: #9AB87A;
+            font-size: 1.2rem;
+        }
+
+        .quiet-note {
+            background: #F6F0E9;
+            padding: 1rem 1.6rem;
+            border-radius: 28px;
+            font-size: 1rem;
+            color: #6E5E53;
+            margin-top: 1.2rem;
+            border-left: 4px solid #C89F7B;
+        }
+
+        .image-placeholder {
+            background: #ECE3D9;
+            border-radius: 28px;
+            height: 180px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A48C76;
+            font-size: 0.9rem;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23C2A68D" width="48px" height="48px"><path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm2 2h8v8H8V8z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 48px;
+        }
+
+        /* Optional actual image simulation (for demo warmth) */
+        .calm-img {
+            background: #DBCBBE;
+            border-radius: 24px;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1rem;
+            color: #5E3A2C;
+            margin: 1rem 0;
+        }
+
+        footer {
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 1rem;
+            color: #A88E7A;
+        }
+
+        /* navigation */
+        .nav-buttons {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            background: #E2D5CA;
+            border: none;
+            font-size: 1.3rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #4F3424;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #C89F7B;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .dot-nav {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0.8rem 0;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #DCCFC4;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dot.active-dot {
+            background: #C89F7B;
+            width: 22px;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .slide {
+                padding: 1.8rem;
+            }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.7rem; }
+            p, li { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide-container">
+    <div class="slides-wrapper" id="slidesWrapper">
+        <!-- slide 1 - Title -->
+        <div class="slide active" id="slide1">
+            <div style="text-align: center;">
+                <h1>A Comfortable Next Chapter</h1>
+                <div class="subhead">Thoughts on finding a home that fits how you live today</div>
+                <div class="calm-img" style="max-width: 80%; margin: 2rem auto;">🍃  🪑  ☕</div>
+                <footer style="margin-top: 2rem;">Brian O’Laughlin – A resource, never a push</footer>
+            </div>
+        </div>
+
+        <!-- slide 2 - What does "good fit" feel like? -->
+        <div class="slide" id="slide2">
+            <h2>What does “a good fit” feel like?</h2>
+            <ul class="gentle-list">
+                <li>A place that feels right – not too big, not too small</li>
+                <li>More time for what you love – less chore, more coffee</li>
+                <li>Your home can work for you – freeing up resources for things that matter most</li>
+            </ul>
+            <div class="quiet-note">✨ Just something to consider, whenever you’re ready.</div>
+        </div>
+
+        <!-- slide 3 - Not about smaller house -->
+        <div class="slide" id="slide3">
+            <h2>It’s not about a smaller house</h2>
+            <p>It’s about a bigger life.</p>
+            <ul class="gentle-list">
+                <li>Choice and peace of mind – deciding on your own terms</li>
+                <li>Freedom you can feel – imagine an extra few hours each week</li>
+                <li>Your home has taken care of you. Now you get to decide what comes next.</li>
+            </ul>
+        </div>
+
+        <!-- slide 4 - What if moving wasn't about losing things? -->
+        <div class="slide" id="slide4">
+            <h2>What if moving wasn’t about losing things?</h2>
+            <ul class="gentle-list">
+                <li>Bigger isn’t always better – sometimes smaller feels like a hug</li>
+                <li>Your treasures come with you – memories don’t live in walls</li>
+                <li>You stay in charge – you pick the place, the pace, the plan</li>
+            </ul>
+            <div class="calm-img">📷 A cozy armchair by the window</div>
+        </div>
+
+        <!-- slide 5 - Does your home still feel restful? -->
+        <div class="slide" id="slide5">
+            <h2>Does your home still feel restful?</h2>
+            <ul class="gentle-list">
+                <li>Are stairs starting to feel like a chore?</li>
+                <li>Are there rooms you don’t use – but still pay to heat and clean?</li>
+                <li>Do weekends feel like work instead of rest?</li>
+            </ul>
+            <p style="margin-top: 1rem;">🌟 <em>No right or wrong answers. Just honest ones.</em></p>
+        </div>
+
+        <!-- slide 6 - Your home has been a good friend to your finances -->
+        <div class="slide" id="slide6">
+            <h2>Your home has been a good friend to your finances</h2>
+            <ul class="gentle-list">
+                <li>Unlocking what you’ve built – money you didn’t realize was there</li>
+                <li>Lower monthly costs – smaller spaces often mean smaller bills</li>
+                <li>Fewer surprise repairs – newer or managed homes, fewer Sunday night worries</li>
+            </ul>
+            <div class="quiet-note">Quiet note: Many couples keep home sale profits tax‑free (up to $500,000).</div>
+        </div>
+
+        <!-- slide 7 - Honoring the past, welcoming the future -->
+        <div class="slide" id="slide7">
+            <h2>Honoring the past, welcoming the future</h2>
+            <ul class="gentle-list">
+                <li>Less stuff can mean more breathing room</li>
+                <li>Memories travel with you – a favorite chair, a few photos</li>
+                <li>A new chapter isn’t an ending – it’s a different kind of morning</li>
+            </ul>
+        </div>
+
+        <!-- slide 8 - If the idea feels big, let’s make it small -->
+        <div class="slide" id="slide8">
+            <h2>If the idea feels big, let’s make it small</h2>
+            <ul class="gentle-list">
+                <li>What does a good day look like now? Let that guide you</li>
+                <li>One drawer at a time – you don’t have to sort everything at once</li>
+                <li>Compare kindly – looking at real costs often brings peace, not pressure</li>
+            </ul>
+        </div>
+
+        <!-- slide 9 - Finding a place that welcomes you -->
+        <div class="slide" id="slide9">
+            <h2>Finding a place that welcomes you</h2>
+            <ul class="gentle-list">
+                <li>Community types – active adult neighborhoods, patio homes, condos</li>
+                <li>Walkability – could you walk to coffee or a friend’s house?</li>
+                <li>Safety and ease – well‑lit paths, secure doors, landscaping handled</li>
+            </ul>
+            <div class="quiet-note">The goal isn’t a zip code. It’s a feeling.</div>
+        </div>
+
+        <!-- slide 10 - A gift to yourself and your family -->
+        <div class="slide" id="slide10">
+            <h2>A gift to yourself and your family</h2>
+            <ul class="gentle-list">
+                <li>The legacy question – would your family want to sort this later?</li>
+                <li>Help exists – people who specialize in making this gentle</li>
+                <li>Three simple piles: Keep – Give – Let go. If it’s not an easy yes, it’s a no.</li>
+            </ul>
+        </div>
+
+        <!-- slide 11 - A quiet pause (image peaceful) -->
+        <div class="slide" id="slide11">
+            <div style="text-align: center;">
+                <div class="calm-img" style="background:#EADCCF; font-size:2rem;">🍃☕🌸</div>
+                <p style="margin-top: 1.2rem;">A quiet pause ...</p>
+            </div>
+        </div>
+
+        <!-- slide 12 - If you ever decided to sell… here’s how we’d help -->
+        <div class="slide" id="slide12">
+            <h2>If you ever decided to sell… here’s how we’d help</h2>
+            <ul class="gentle-list">
+                <li>Beautiful photos that tell your home’s story</li>
+                <li>Small, helpful fixes – nothing overwhelming</li>
+                <li>Making the home feel warm and inviting for the next person</li>
+            </ul>
+        </div>
+
+        <!-- slide 13 - And if you look for a new place… -->
+        <div class="slide" id="slide13">
+            <h2>And if you look for a new place…</h2>
+            <ul class="gentle-list">
+                <li>We listen first – what do you actually enjoy?</li>
+                <li>Access to homes not yet on the market</li>
+                <li>Negotiation that protects your peace, not your time</li>
+            </ul>
+        </div>
+
+        <!-- slide 14 - A possible rhythm (not a strict plan) -->
+        <div class="slide" id="slide14">
+            <h2>A possible rhythm (not a strict plan)</h2>
+            <ul class="gentle-list">
+                <li><strong>Month 1</strong> – Just talking and imagining</li>
+                <li><strong>Month 2</strong> – Sorting gently, with help if wanted</li>
+                <li><strong>Month 3</strong> – Moving with support, no heavy lifting required</li>
+            </ul>
+            <p>✨ You set the pace.</p>
+        </div>
+
+        <!-- slide 15 - Connection & joy -->
+        <div class="slide" id="slide15">
+            <h2>Connection & joy</h2>
+            <ul class="gentle-list">
+                <li>A smaller home can mean a fuller life</li>
+                <li>Closer to neighbors, activities, morning walks</li>
+                <li>Hosting made easier – open spaces, no stairs for guests</li>
+                <li>More time for people, not projects</li>
+            </ul>
+        </div>
+
+        <!-- slide 16 - Small comforts that can help (if you want them) -->
+        <div class="slide" id="slide16">
+            <h2>Small comforts that can help (if you want them)</h2>
+            <ul class="gentle-list">
+                <li>Energy savings</li>
+                <li>Simple security</li>
+                <li>Easy‑to‑use home features (nothing complicated)</li>
+            </ul>
+        </div>
+
+        <!-- slide 17 - Again – this isn’t about loss -->
+        <div class="slide" id="slide17">
+            <h2>Again – this isn’t about loss</h2>
+            <p style="font-size:1.4rem;">It’s about imagining what could feel even better.</p>
+            <div class="quiet-note">You’ve earned the right to choose.</div>
+        </div>
+
+        <!-- slide 18 - Three things people often feel – and how we meet them -->
+        <div class="slide" id="slide18">
+            <h2>Three things people often feel – and how we meet them</h2>
+            <ul class="gentle-list">
+                <li><strong>Loss of control</strong> – We follow your lead, always</li>
+                <li><strong>Letting go of things</strong> – Slowly, kindly, with help</li>
+                <li><strong>The logistics</strong> – Handled so you don’t have to</li>
+            </ul>
+        </div>
+
+        <!-- slide 19 - One way it could go, at your pace (gentle roadmap) -->
+        <div class="slide" id="slide19">
+            <h2>One way it could go, at your pace</h2>
+            <ul class="gentle-list">
+                <li><strong>Month 1</strong> – Listening and imagining</li>
+                <li><strong>Month 2</strong> – Sorting with support</li>
+                <li><strong>Month 3</strong> – Moving without heavy lifting</li>
+            </ul>
+        </div>
+
+        <!-- slide 20 - No need to decide today -->
+        <div class="slide" id="slide20">
+            <h2>No need to decide today</h2>
+            <p>Available if you’re ever curious:</p>
+            <ul class="gentle-list">
+                <li>A list of trusted helpers (organizers, movers, etc.)</li>
+                <li>A simple, stress‑free checklist</li>
+                <li>A guide to local neighborhoods</li>
+            </ul>
+            <div class="quiet-note">If you’d ever like to just talk over coffee – no move required – I’m here.</div>
+        </div>
+
+        <!-- slide 21 - Contact -->
+        <div class="slide" id="slide21">
+            <div style="text-align: center;">
+                <h2>Whenever you’re ready to talk, not before</h2>
+                <p style="margin-top: 1rem;"><strong>Brian O’Laughlin</strong><br>Realtor® | Keller Williams<br>804.690.5899 (C)<br>bolaughlin.kw.com</p>
+                <div class="quiet-note" style="margin-top: 1.2rem;">Here as a resource for your whole circle.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- navigation buttons + dots -->
+<div class="nav-buttons">
+    <button id="prevBtn">← Previous</button>
+    <button id="nextBtn">Next →</button>
+</div>
+<div class="dot-nav" id="dotNav"></div>
+<footer style="margin: 0.5rem 0 1rem;">Use arrow keys ← →  |  a gentle conversation, never a push</footer>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function updateSlides() {
+        slides.forEach((slide, idx) => {
+            slide.classList.toggle('active', idx === currentSlide);
+        });
+        updateDots();
+    }
+
+    function nextSlide() {
+        if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            updateSlides();
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlides();
+        }
+    }
+
+    // dot navigation
+    const dotNav = document.getElementById('dotNav');
+    function updateDots() {
+        dotNav.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === currentSlide) dot.classList.add('active-dot');
+            dot.addEventListener('click', () => {
+                currentSlide = i;
+                updateSlides();
+            });
+            dotNav.appendChild(dot);
+        }
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') prevSlide();
+        if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    updateDots();
+    updateSlides();
+</script>
+</body>
+</html>
